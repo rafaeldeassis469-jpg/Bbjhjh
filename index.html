@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio Fotógrafo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="transition-overlay"></div>
+
+<header>
+<nav>
+<ul>
+<li><a data-target="inicio">Início</a></li>
+<li><a data-target="galeria">Galeria</a></li>
+<li><a data-target="sobre">Sobre</a></li>
+<li><a data-target="contato">Contato</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="inicio" class="hero">
+<h1>Lucas Andrade</h1>
+<div class="btn-galeria" data-target="galeria">VER GALERIA</div>
+<div class="arrow">↓</div>
+</section>
+
+<section id="galeria">
+<h2>Galeria</h2>
+<div class="grid">
+<div class="foto"></div>
+<div class="foto"></div>
+<div class="foto"></div>
+<div class="foto"></div>
+<div class="foto"></div>
+<div class="foto"></div>
+</div>
+</section>
+
+<section id="sobre" class="sobre">
+<h2>Sobre</h2>
+<p>
+Fotógrafo especializado em narrativa visual, buscando equilíbrio entre
+emoção, estética e presença.
+</p>
+</section>
+
+<section id="contato" class="contato">
+<h2>Contato</h2>
+<div class="cards">
+<div class="card">Instagram</div>
+<div class="card">Email</div>
+<div class="card">WhatsApp</div>
+</div>
+</section>
+
+<!-- GALERIA FULLSCREEN -->
+<div class="viewer" id="viewer">
+  <div class="viewer-stack" id="stack"></div>
+</div>
+
+<script>
+// TRANSIÇÃO DE MENU
+const overlay=document.querySelector('.transition-overlay');
+document.querySelectorAll('[data-target]').forEach(el=>{
+  el.onclick=()=>{
+    const t=document.getElementById(el.dataset.target);
+    overlay.classList.add('active');
+    setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),300);
+    setTimeout(()=>overlay.classList.remove('active'),800);
+  }
+});
+
+// GALERIA FULLSCREEN
+const fotos=[...document.querySelectorAll('.foto')];
+const viewer=document.getElementById('viewer');
+const stack=document.getElementById('stack');
+let index=0;
+
+function render(){
+  stack.innerHTML='';
+  fotos.forEach((_,i)=>{
+    const img=document.createElement('div');
+    img.className='viewer-img';
+    if(i===index) img.classList.add('active');
+    if(i<index) img.classList.add('behind');
+    stack.appendChild(img);
+  });
+}
+
+fotos.forEach((f,i)=>{
+  f.onclick=()=>{
+    index=i;
+    render();
+    viewer.classList.add('active');
+  }
+});
+
+viewer.addEventListener('wheel',e=>{
+  if(e.deltaY>0 && index<fotos.length-1) index++;
+  if(e.deltaY<0 && index>0) index--;
+  render();
+});
+
+viewer.onclick=()=>viewer.classList.remove('active');
+</script>
+
+</body>
+</html>
